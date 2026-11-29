@@ -48,7 +48,6 @@ ASP-CORE/
     appsettings.example.json
   Report/
     BaiTap_CaNhan_ASP_CORE_LMS.docx
-    images/          Ảnh minh chứng
 ```
 
 ## 5. Cấu hình cơ sở dữ liệu và email
