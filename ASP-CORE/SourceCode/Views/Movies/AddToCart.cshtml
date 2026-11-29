@@ -1,0 +1,91 @@
+
+@model _31241024413_NguyenPhuongVy.Models.HoaDon
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<section class="cart-page">
+    <div class="cart-heading">
+        <span class="cart-subtitle">MOVIE STORE</span>
+        <h1>Giỏ hàng của bạn</h1>
+        <p>Kiểm tra lại những bộ phim bạn đã chọn trước khi thanh toán.</p>
+    </div>
+
+    @if (Model.ChiTietHoaDons != null && Model.ChiTietHoaDons.Any())
+    {
+        <div class="cart-container">
+            <div class="cart-table-wrapper">
+                <table id="cartTable" class="table cart-table">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Số lượng</th>
+                            <th>Sản phẩm</th>
+                            <th class="text-end">Đơn giá</th>
+                            <th class="text-end">Thành tiền</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var hoaDonChiTiet in Model.ChiTietHoaDons)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    @hoaDonChiTiet.SoLuong
+                                </td>
+                                <td class="cart-product-name">
+                                    @hoaDonChiTiet.MovieObj.Title
+                                </td>
+                                <td class="text-end">
+                                    @hoaDonChiTiet.MovieObj.Price.ToString("N0") đ
+                                </td>
+                                <td class="text-end cart-price">
+                                    @((hoaDonChiTiet.SoLuong * hoaDonChiTiet.MovieObj.Price).ToString("N0")) đ
+                                </td>
+                                <td class="text-center">
+                                    <a class="btn-remove"
+                                       asp-action="RemoveFromCart"
+                                       asp-route-maMovies="@hoaDonChiTiet.MaMovie">
+                                        Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="text-end">Tổng thanh toán</td>
+                            <td class="text-end cart-total">
+                                @Model.TongTien.ToString("N0") đ
+                            </td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="cart-actions">
+                <a class="btn-continue" asp-action="Index">
+                    ← Tiếp tục mua hàng
+                </a>
+                <a class="btn-checkout" asp-action="Checkout">
+                    Tiến hành thanh toán →
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="cart-empty">
+            <div class="empty-icon">🛒</div>
+            <h3>Giỏ hàng đang trống</h3>
+            <p>Bạn chưa chọn sản phẩm nào. Hãy khám phá các bộ phim nhé!</p>
+            <a class="btn-checkout" asp-action="Index">
+                Khám phá phim ngay
+            </a>
+        </div>
+    }
+</section>

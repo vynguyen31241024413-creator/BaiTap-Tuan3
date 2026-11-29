@@ -1,0 +1,81 @@
+
+@model _31241024413_NguyenPhuongVy.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<section class="order-history-page">
+    <div class="order-container">
+
+        <a asp-action="OrderHistory" class="order-back">
+            ← Quay lại lịch sử đơn hàng
+        </a>
+
+        <div class="order-heading">
+            <span class="order-label">ORDER INFORMATION</span>
+            <h1>Chi tiết đơn hàng #@Model.MaHoaDon</h1>
+            <p>Thông tin sản phẩm và giao hàng của bạn.</p>
+        </div>
+
+        <div class="order-detail-card">
+
+            <div class="order-detail-header">
+                <div>
+                    <span class="order-small-label">NGÀY ĐẶT HÀNG</span>
+                    <strong>@Model.NgayLap.ToString("dd/MM/yyyy HH:mm")</strong>
+                </div>
+
+                <span class="order-status">Đã đặt hàng</span>
+            </div>
+
+            <h3 class="order-section-title">Sản phẩm đã đặt</h3>
+
+            <div class="order-product-list">
+                @foreach (var item in Model.ChiTietHoaDons)
+                {
+                    <div class="order-product">
+                        <img src="@(string.IsNullOrEmpty(item.MovieObj?.PicturePath)
+                            ? "/images/no-image.jpg"
+                            : item.MovieObj.PicturePath)"
+                             alt="@(item.MovieObj?.Title ?? "Sản phẩm")" />
+
+                        <div class="order-product-info">
+                            <strong>@(item.MovieObj?.Title ?? "Sản phẩm không còn tồn tại")</strong>
+                            <span>Số lượng: @item.SoLuong</span>
+                        </div>
+
+                        <strong class="order-product-price">
+                            @(((item.MovieObj?.Price ?? 0) * item.SoLuong).ToString("N0")) đ
+                        </strong>
+                    </div>
+                }
+            </div>
+
+            <div class="order-total-row">
+                <span>Tổng thanh toán</span>
+                <strong>@Model.TongTien.ToString("N0") đ</strong>
+            </div>
+
+            <div class="order-shipping">
+                <h3 class="order-section-title">Thông tin giao hàng</h3>
+
+                @if (Model.ShippingDetail != null)
+                {
+                    <div class="shipping-info">
+                        <p><span>Người nhận:</span> @Model.ShippingDetail.Name</p>
+                        <p><span>Email:</span> @Model.ShippingDetail.Email</p>
+                        <p><span>Số điện thoại:</span> @Model.ShippingDetail.Mobile</p>
+                        <p><span>Địa chỉ:</span> @Model.ShippingDetail.Address</p>
+                        <p><span>Ngày giao:</span> @Model.ShippingDetail.ReleaseDate.ToString("dd/MM/yyyy")</p>
+                    </div>
+                }
+                else
+                {
+                    <p>Chưa có thông tin giao hàng.</p>
+                }
+            </div>
+
+        </div>
+    </div>
+</section>

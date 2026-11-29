@@ -1,0 +1,94 @@
+
+@model _31241024413_NguyenPhuongVy.Models.Movie
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="movie-detail-page">
+    <div class="movie-detail-container">
+
+        <a asp-action="Index" class="detail-back">
+            ← Quay lại cửa hàng
+        </a>
+
+        <div class="movie-detail-card">
+
+            <div class="detail-poster">
+                <img src="@(string.IsNullOrEmpty(Model.PicturePath)
+                    ? "/images/no-image.jpg"
+                    : Model.PicturePath)"
+                     alt="@Model.Title" />
+
+                <span class="detail-rating">
+                    ★ @Model.Rated.ToString("0.0") / 5
+                </span>
+            </div>
+
+            <div class="detail-content">
+
+                <span class="detail-label">MOVIE COLLECTION</span>
+
+                <h1>@Model.Title</h1>
+
+                <span class="detail-genre">
+                    @(Model.GenreObj?.Name ?? "Chưa phân loại")
+                </span>
+
+                <div class="detail-divider"></div>
+
+                <h3>Thông tin phim</h3>
+
+                <div class="detail-info">
+                    <div class="detail-info-item">
+                        <span>Thể loại</span>
+                        <strong>@(Model.GenreObj?.Name ?? "Chưa phân loại")</strong>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <span>Ngày phát hành</span>
+                        <strong>@Model.ReleaseDate.ToString("dd/MM/yyyy")</strong>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <span>Đánh giá</span>
+                        <strong>★ @Model.Rated.ToString("0.0") / 5</strong>
+                    </div>
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <h3>Nội dung phim</h3>
+
+                <p class="detail-summary">
+                    @(string.IsNullOrWhiteSpace(Model.Summary)
+                        ? "Thông tin nội dung phim đang được cập nhật."
+                        : Model.Summary)
+                </p>
+
+                <div class="detail-purchase">
+                    <div>
+                        <span class="detail-price-label">Giá bán</span>
+                        <div class="detail-price">
+                            @Model.Price.ToString("N0") đ
+                        </div>
+                    </div>
+
+                    <a asp-action="AddToCart"
+                       asp-route-id="@Model.ID"
+                       class="detail-buy-button">
+                        Mua ngay
+                    </a>
+                </div>
+
+                <div class="detail-admin">
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.ID">
+                        Chỉnh sửa thông tin phim
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

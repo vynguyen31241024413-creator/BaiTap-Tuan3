@@ -1,0 +1,29 @@
+
+@model _31241024413_NguyenPhuongVy.Models.HoaDon
+
+<div class="cart-navbar-summary">
+    @if (Model?.ChiTietHoaDons != null && Model.ChiTietHoaDons.Any())
+    {
+        <span class="cart-summary-label">Giỏ hàng của bạn:</span>
+
+        <span class="cart-summary-text">
+            @Model.ChiTietHoaDons.Sum(x => x.SoLuong) sản phẩm,
+        </span>
+
+        <span class="cart-summary-price">
+            @Model.TongTien.ToString("N0") đ
+        </span>
+
+        <a class="cart-summary-button"
+           asp-controller="Movies"
+           asp-action="Checkout">
+            Thanh toán
+        </a>
+    }
+    else
+    {
+        <span class="cart-summary-label">Giỏ hàng của bạn:</span>
+        <span class="cart-summary-text">0 sản phẩm,</span>
+        <span class="cart-summary-price">0 đ</span>
+    }
+</div>

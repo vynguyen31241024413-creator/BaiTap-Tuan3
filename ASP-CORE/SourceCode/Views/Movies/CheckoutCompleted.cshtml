@@ -1,0 +1,27 @@
+
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<section class="completed-page">
+    <div class="completed-card">
+        <div class="completed-icon">✓</div>
+
+        <span class="completed-subtitle">MOVIE STORE</span>
+
+        <h1>Đặt hàng thành công!</h1>
+
+        <p>
+            Cảm ơn bạn đã tin tưởng và lựa chọn Movie Store.
+            Đơn hàng của bạn đã được ghi nhận.
+        </p>
+
+        <p class="completed-note">
+            Chúng tôi sẽ sớm liên hệ để xác nhận thông tin đơn hàng.
+        </p>
+
+        <a asp-controller="Movies" asp-action="Index" class="completed-button">
+            Tiếp tục khám phá phim
+        </a>
+    </div>
+</section>

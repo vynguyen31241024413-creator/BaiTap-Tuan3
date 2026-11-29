@@ -1,0 +1,64 @@
+
+@model _31241024413_NguyenPhuongVy.Models.ShippingDetail
+
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<section class="checkout-page">
+    <div class="checkout-heading">
+        <span class="checkout-subtitle">MOVIE STORE</span>
+        <h1>Thông tin thanh toán</h1>
+        <p>Vui lòng điền thông tin nhận hàng để hoàn tất đơn đặt hàng của bạn.</p>
+    </div>
+
+    <div class="checkout-container">
+        <div class="checkout-form-heading">
+            <h3>Thông tin khách hàng</h3>
+            <p>Các thông tin có dấu * cần được cung cấp đầy đủ.</p>
+        </div>
+
+        <form asp-action="Checkout" method="post">
+            <div asp-validation-summary="All" class="checkout-validation"></div>
+
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label">Họ và tên *</label>
+                <input asp-for="Name" class="form-control" placeholder="Nhập họ và tên của bạn" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Email" class="form-label">Email *</label>
+                <input asp-for="Email" class="form-control" placeholder="example@email.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Address" class="form-label">Địa chỉ nhận hàng *</label>
+                <input asp-for="Address" class="form-control" placeholder="Nhập địa chỉ nhận hàng" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Mobile" class="form-label">Số điện thoại *</label>
+                <input asp-for="Mobile" class="form-control" placeholder="Nhập số điện thoại" />
+                <span asp-validation-for="Mobile" class="text-danger"></span>
+            </div>
+
+            <div class="checkout-actions">
+                <a asp-action="Index" class="checkout-back">
+                    ← Quay lại mua hàng
+                </a>
+                <button type="submit" class="checkout-submit">
+                    Xác nhận đặt hàng →
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,99 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Movie Store</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_31241024413_NguyenPhuongVy.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg movie-navbar">
+            <div class="container">
+
+                <a class="navbar-brand movie-brand"
+                   asp-controller="Movies" asp-action="Index">
+                    <span class="brand-icon">▶</span>
+                    MOVIE<span>STORE</span>
+                </a>
+
+                <button class="navbar-toggler movie-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#movieNavbar"
+                        aria-controls="movieNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="movieNavbar">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Movies"
+                               asp-action="Index">Trang chủ</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Movies"
+                               asp-action="Index">Danh sách phim</a>
+                        </li>
+                        <li class="nav-item">
+    <a class="nav-link"
+       asp-controller="Movies"
+       asp-action="OrderHistory">
+        Lịch sử đơn hàng
+    </a>
+</li>
+                    </ul>
+
+                    <div class="movie-account">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="movie-footer">
+        <div class="container text-center">
+            <a class="footer-brand" asp-controller="Movies" asp-action="Index">
+                ▶ MOVIE STORE
+            </a>
+
+            <p class="footer-description">
+                Khám phá thế giới điện ảnh theo cách của bạn.
+            </p>
+
+            <div class="footer-line"></div>
+
+            <p class="footer-copyright">
+                &copy; @DateTime.Now.Year – 31241024413 – Nguyễn Phương Vy
+            </p>
+
+            <small>
+                Website được xây dựng trong khuôn khổ học phần
+                Phát triển ứng dụng TMĐT.
+            </small>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

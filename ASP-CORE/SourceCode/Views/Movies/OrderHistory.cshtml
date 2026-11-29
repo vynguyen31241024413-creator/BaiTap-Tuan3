@@ -1,0 +1,84 @@
+
+@model IEnumerable<_31241024413_NguyenPhuongVy.Models.HoaDon>
+
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng";
+}
+
+<section class="order-history-page">
+    <div class="order-container">
+
+        <a asp-action="Index" class="order-back">
+            ← Quay lại cửa hàng
+        </a>
+
+        <div class="order-heading">
+            <span class="order-label">MY ACCOUNT</span>
+            <h1>Lịch sử đơn hàng</h1>
+            <p>Theo dõi những đơn hàng bạn đã đặt tại Movie Store.</p>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="order-empty">
+                <div class="empty-icon">🛒</div>
+                <h3>Bạn chưa có đơn hàng nào</h3>
+                <p>Hãy khám phá bộ sưu tập phim và chọn sản phẩm yêu thích nhé!</p>
+                <a asp-action="Index" class="order-shop-button">
+                    Khám phá phim ngay
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="order-list">
+                @foreach (var order in Model)
+                {
+                    <div class="order-card">
+
+                        <div class="order-card-header">
+                            <div>
+                                <span class="order-small-label">MÃ ĐƠN HÀNG</span>
+                                <h3>#@order.MaHoaDon</h3>
+                            </div>
+
+                            <span class="order-status">
+                                Đã đặt hàng
+                            </span>
+                        </div>
+
+                        <div class="order-card-info">
+                            <div>
+                                <span>Ngày đặt</span>
+                                <strong>@order.NgayLap.ToString("dd/MM/yyyy HH:mm")</strong>
+                            </div>
+
+                            <div>
+                                <span>Số sản phẩm</span>
+                                <strong>@order.ChiTietHoaDons.Count() sản phẩm</strong>
+                            </div>
+
+                            <div>
+                                <span>Tổng tiền</span>
+                                <strong class="order-total">
+                                    @order.TongTien.ToString("N0") đ
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="order-card-footer">
+                            <span>Thông tin đơn hàng của bạn</span>
+
+                            <a asp-action="OrderDetails"
+                               asp-route-id="@order.MaHoaDon"
+                               class="order-detail-button">
+                                Xem chi tiết →
+                            </a>
+                        </div>
+
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
